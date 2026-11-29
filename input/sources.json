@@ -1,0 +1,24 @@
+{
+    "sources": [
+        {
+            "name": "AWAvenue Ads Rule",
+            "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt"
+        },
+        {
+            "name": "EasyList China+EasyList",
+            "url": "https://easylist-downloads.adblockplus.org/easylistchina+easylist.txt"
+        },
+        {
+            "name": "HaGeZi's Normal Blocklist",
+            "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt"
+        },
+        {
+            "name": "HaGeZi's Vivo Tracker Blocker",
+            "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt"
+        },
+        {
+            "name": "HaGeZi's Xiaomi Tracker Blocker",
+            "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt"
+        }
+    ]
+}

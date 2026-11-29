@@ -1,0 +1,45 @@
+! ==== 一、小米 / 澎湃（含 Mijia 版权保护说明）====
+||mcc.inf.miui.com^
+||qsb.browser.miui.com^
+||resolver.msg.xiaomi.net^
+||find.api.micloud.xiaomi.net^
+||hyperos.developer.xiaomi.com^
+||tracker.xiaomixiaoai.com^
+||grayconfig.xiaomixiaoai.com^
+||cn.app.chat.xiaomi.net^
+||idm.api.io.mi.com^
+||sf0.market.xiaomi.com^
+||weatherapi.market.xiaomi.com^
+||app.market.xiaomi.com^
+||cnbj1.fds.api.xiaomi.com^
+||sentry.d.mi.com^
+||atlas.nr.mi.com^
+||api.m.mi.com^
+||api.mijia.tech^
+||core.api.mijia.tech^
+||stream.api.mijia.tech^
+||sts.api.mijia.tech^
+! ==== 二、vivo / iQOO ====
+||connectivitycheck.vivo.com.cn^
+||stappupgrade.vivo.com.cn^
+||appupgrade.vivo.com.cn^
+||browserconf.vivo.com.cn^
+||vcode-api.vivo.com.cn^
+||p.vivo.com.cn^
+||vcode-od.vivo.com.cn^
+||mobile-nlp.vivo.com.cn^
+||sentinelapi.vivo.com.cn^
+||gray.vivo.com.cn^
+||upgrade-cfg.vivo.com.cn^
+||sysupgrade.vivo.com.cn^
+||usrsys.vivo.com.cn^
+||vcloud-api.vivo.com.cn^
+||cloudalbum-api.vivo.com.cn^
+/stsdk\.vivo\.com\.cn$/
+||browserplat.vivo.com.cn^
+||usc.vivo.com.cn^
+||ucs.vivo.com.cn^
+||jointoper.vivo.com.cn^
+||st-onlinegame.vivo.com.cn^
+! ==== 三、其他（高通等）====
+||qcc.qualcomm.cn^
