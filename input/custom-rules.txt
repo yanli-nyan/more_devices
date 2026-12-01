@@ -7,18 +7,9 @@
 ||tracker.xiaomixiaoai.com^
 ||grayconfig.xiaomixiaoai.com^
 ||cn.app.chat.xiaomi.net^
-||idm.api.io.mi.com^
-||sf0.market.xiaomi.com^
 ||weatherapi.market.xiaomi.com^
-||app.market.xiaomi.com^
-||cnbj1.fds.api.xiaomi.com^
-||sentry.d.mi.com^
-||atlas.nr.mi.com^
-||api.m.mi.com^
 ||api.mijia.tech^
 ||core.api.mijia.tech^
-||stream.api.mijia.tech^
-||sts.api.mijia.tech^
 ! ==== 二、vivo / iQOO ====
 ||connectivitycheck.vivo.com.cn^
 ||stappupgrade.vivo.com.cn^
@@ -37,8 +28,6 @@
 ||cloudalbum-api.vivo.com.cn^
 /stsdk\.vivo\.com\.cn$/
 ||browserplat.vivo.com.cn^
-||usc.vivo.com.cn^
-||ucs.vivo.com.cn^
 ||jointoper.vivo.com.cn^
 ||st-onlinegame.vivo.com.cn^
 ! ==== 三、其他（高通等）====
