@@ -1,6 +1,11 @@
 # 小米 / Redmi / POCO
 
-覆盖 MIUI / HyperOS 的系统统计、配置下发、应用商店、小爱同学与米家域名。
+覆盖 MIUI / HyperOS 的系统统计、配置下发、小爱同学与米家域名。
+
+## 与上游的关系
+
+推荐同时订阅 [HaGeZi's Xiaomi Tracker Blocker](https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt)，
+本目录只补充其未收录的 **11 条**（实测对比：本地 11 条中仅 3 条已被上游覆盖）。
 
 ## 说明
 

@@ -3,6 +3,10 @@
   "name": "Qualcomm",
   "title": "通用 / 高通平台",
   "description": "跨品牌通用的芯片平台与系统组件域名。",
+  "basis": "通用芯片平台域名，上游未单独收录。",
+  "upstream": [
+    "hagezi-normal"
+  ],
   "order": 90,
   "os": [],
   "maintainers": [],

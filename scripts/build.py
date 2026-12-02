@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""聚合各品牌规则并生成 dist/ 产物。
+"""聚合各品牌规则，生成 dist/ 产物。
+
+本项目定位：在上游规则基础上补充上游未收录的域名，不复制上游内容。
+构建只读取 rules/<brand>/，不访问网络。
 
 用法：
     python scripts/build.py            # 生成 dist/
@@ -24,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "rules"
 DIST_DIR = ROOT / "dist"
+SOURCES_FILE = ROOT / "sources" / "upstream.json"
 
 REQUIRED_META_FIELDS = ("id", "name", "title")
 DOMAIN_RE = re.compile(r"^\|\|[A-Za-z0-9._\-*]+\^$")
@@ -42,7 +46,29 @@ def discover_brands() -> list[Path]:
     )
 
 
-def load_meta(brand_dir: Path, errors: list[str], notes: list[str]) -> dict:
+def load_sources(errors: list[str]) -> dict[str, dict]:
+    """读取上游清单，返回 id -> source 映射。缺失不致命。"""
+    if not SOURCES_FILE.is_file():
+        return {}
+    try:
+        data = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"sources/upstream.json: JSON 解析失败 - {exc}")
+        return {}
+    sources: dict[str, dict] = {}
+    for item in data.get("sources", []):
+        sid = item.get("id")
+        if not sid:
+            errors.append("sources/upstream.json: 存在缺少 id 的条目")
+            continue
+        if not item.get("license"):
+            errors.append(f"sources/upstream.json: {sid} 缺少 license 字段")
+        sources[sid] = item
+    return sources
+
+
+def load_meta(brand_dir: Path, errors: list[str], notes: list[str],
+              sources: dict[str, dict]) -> dict:
     meta_path = brand_dir / "meta.json"
     if not meta_path.is_file():
         errors.append(f"{brand_dir.name}: 缺少 meta.json")
@@ -57,11 +83,16 @@ def load_meta(brand_dir: Path, errors: list[str], notes: list[str]) -> dict:
         if not meta.get(field):
             errors.append(f"{brand_dir.name}/meta.json: 缺少字段 {field}")
     if meta.get("id") and meta["id"] != brand_dir.name:
-        errors.append(
-            f"{brand_dir.name}/meta.json: id '{meta['id']}' 与目录名不一致"
-        )
+        errors.append(f"{brand_dir.name}/meta.json: id '{meta['id']}' 与目录名不一致")
+    for uid in meta.get("upstream") or []:
+        if uid not in sources:
+            errors.append(
+                f"{brand_dir.name}/meta.json: upstream 引用了不存在的源 '{uid}'"
+            )
     if not meta.get("maintainers"):
         notes.append(f"{brand_dir.name}/meta.json: maintainers 为空，建议补充维护者")
+    if not meta.get("basis"):
+        notes.append(f"{brand_dir.name}/meta.json: 缺少 basis，建议说明与上游的关系")
     return meta
 
 
@@ -83,7 +114,7 @@ def parse_rules(brand_dir: Path, errors: list[str], warnings: list[str]) -> list
             continue
         if not (DOMAIN_RE.match(line) or REGEX_RE.match(line)):
             warnings.append(
-                f"{brand_dir.name}/rules.txt:{idx}: 不是合法的 \"||domain^\" 或 /regex/ -> {line}"
+                f'{brand_dir.name}/rules.txt:{idx}: 不是合法的 "||domain^" 或 /regex/ -> {line}'
             )
         if line in seen:
             warnings.append(
@@ -107,21 +138,26 @@ def collapse_blank(lines: list[str]) -> list[str]:
     return out
 
 
+def count_rules(rules: list[str]) -> int:
+    return sum(1 for line in rules if line and not line.startswith("!"))
+
+
 def render_combined(brands: list[tuple[dict, list[str]]], stamp: str | None) -> str:
     head = [
-        "! Title: more_devices - 国产安卓设备去广告规则（合集）",
-        "! Description: 按品牌分目录维护，由 scripts/build.py 自动聚合生成，请勿直接编辑。",
+        "! Title: more_devices - 国产安卓设备去广告规则（上游补充包）",
+        "! Description: 补充上游未收录的域名，建议与上游规则同时订阅。",
         "! Homepage: https://github.com/yanli-nyan/more_devices",
     ]
     if stamp:
         head.append(f"! Generated: {stamp}")
     head += ["! Expires: 1 day", "!"]
+
     body: list[str] = []
     for meta, rules in brands:
         body.append("!" + "=" * 60)
-        body.append(f"! {meta['title']} ({meta['id']})")
-        if meta.get("description"):
-            body.append(f"! {meta['description']}")
+        body.append(f"! {meta['title']} ({meta['id']}) - 补充 {count_rules(rules)} 条")
+        if meta.get("basis"):
+            body.append(f"! {meta['basis']}")
         body.append("!" + "=" * 60)
         part = collapse_blank(rules)
         # rules.txt 自身通常以 "!" 起始，去掉以免与分隔线连成两行
@@ -132,24 +168,65 @@ def render_combined(brands: list[tuple[dict, list[str]]], stamp: str | None) -> 
     return "\n".join(head + body).rstrip() + "\n"
 
 
-def render_single(meta: dict, rules: list[str], stamp: str | None) -> str:
+def render_single(meta: dict, rules: list[str], stamp: str | None,
+                  sources: dict[str, dict]) -> str:
     head = [
-        f"! Title: more_devices - {meta['title']}",
+        f"! Title: more_devices - {meta['title']}（上游补充包）",
         f"! Description: {meta.get('description', '')}".rstrip(),
         "! Homepage: https://github.com/yanli-nyan/more_devices",
     ]
     if stamp:
         head.append(f"! Generated: {stamp}")
+    if meta.get("basis"):
+        head.append(f"! Basis: {meta['basis']}")
+    for uid in meta.get("upstream") or []:
+        src = sources.get(uid)
+        if src:
+            head.append(f"! Recommended upstream: {src.get('name', uid)}")
+            head.append(f"!   {src.get('url', '')}")
     head.append("! Expires: 1 day")
+
     body = collapse_blank(rules)
-    # rules.txt 通常以 "!" 开头，避免与头部产生连续两行相同注释
+    head.append("!")
     if body and body[0] == "!":
-        head.append("!")
         body = body[1:]
     else:
-        head.append("!")
         head.append("")
     return "\n".join(head + body).rstrip() + "\n"
+
+
+def render_upstream_doc(brands: list[tuple[dict, list[str]]],
+                        sources: dict[str, dict]) -> str:
+    lines = [
+        "# 上游规则叠加说明",
+        "",
+        "本项目**只维护上游未收录的增量规则**，不复制上游内容。",
+        "推荐做法：上游规则与本项目规则**同时订阅**，两者互补。",
+        "",
+    ]
+    for meta, rules in brands:
+        lines.append(f"## {meta['title']}（{meta['id']}）")
+        lines.append("")
+        if meta.get("basis"):
+            lines.append(meta["basis"])
+            lines.append("")
+        ups = meta.get("upstream") or []
+        if ups:
+            lines.append("| 推荐上游 | 地址 | 许可证 |")
+            lines.append("| --- | --- | --- |")
+            for uid in ups:
+                src = sources.get(uid)
+                if src:
+                    lines.append(
+                        f"| {src.get('name', uid)} | {src.get('url', '')} | "
+                        f"{src.get('license', '')} |"
+                    )
+                else:
+                    lines.append(f"| {uid}（清单中未找到） | - | - |")
+            lines.append("")
+        lines.append(f"本仓库补充规则：**{count_rules(rules)} 条**")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main() -> int:
@@ -172,9 +249,11 @@ def main() -> int:
         print(f"未在 {RULES_DIR} 下找到任何品牌目录（需包含 rules.txt）", file=sys.stderr)
         return 2
 
+    sources = load_sources(errors)
+
     parsed: list[tuple[dict, list[str]]] = []
     for brand_dir in brands:
-        meta = load_meta(brand_dir, errors, notes)
+        meta = load_meta(brand_dir, errors, notes, sources)
         rules = parse_rules(brand_dir, errors, warnings)
         parsed.append((meta, rules))
 
@@ -182,7 +261,7 @@ def main() -> int:
     parsed.sort(key=lambda item: (item[0].get("order", 100), item[0]["id"]))
 
     for meta, rules in parsed:
-        print(f"  {meta['id']:<12} {len(rules):>4} 行")
+        print(f"  {meta['id']:<12} {count_rules(rules):>4} 条")
 
     stamp = _now() if args.stamp else None
     if not args.check:
@@ -192,8 +271,12 @@ def main() -> int:
         )
         for meta, rules in parsed:
             (DIST_DIR / f"{meta['id']}.txt").write_text(
-                render_single(meta, rules, stamp), encoding="utf-8", newline="\n"
+                render_single(meta, rules, stamp, sources),
+                encoding="utf-8", newline="\n",
             )
+        (DIST_DIR / "UPSTREAM.md").write_text(
+            render_upstream_doc(parsed, sources), encoding="utf-8", newline="\n"
+        )
         print(f"\n已写入 {DIST_DIR}")
 
     for n in notes:

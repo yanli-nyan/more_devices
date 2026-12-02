@@ -1,6 +1,9 @@
-! Title: more_devices - vivo / iQOO
+! Title: more_devices - vivo / iQOO（上游补充包）
 ! Description: OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。
 ! Homepage: https://github.com/yanli-nyan/more_devices
+! Basis: 上游 HaGeZi's Vivo Tracker Blocker 覆盖率有限，本目录规则基本为原创补充。
+! Recommended upstream: HaGeZi's Vivo Tracker Blocker
+!   https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt
 ! Expires: 1 day
 !
 ! vivo / iQOO / OriginOS

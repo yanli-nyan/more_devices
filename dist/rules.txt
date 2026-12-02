@@ -1,11 +1,11 @@
-! Title: more_devices - 国产安卓设备去广告规则（合集）
-! Description: 按品牌分目录维护，由 scripts/build.py 自动聚合生成，请勿直接编辑。
+! Title: more_devices - 国产安卓设备去广告规则（上游补充包）
+! Description: 补充上游未收录的域名，建议与上游规则同时订阅。
 ! Homepage: https://github.com/yanli-nyan/more_devices
 ! Expires: 1 day
 !
 !============================================================
-! 小米 / Redmi / POCO (xiaomi)
-! MIUI、HyperOS、米家与小爱同学相关的统计、升级与广告域名。
+! 小米 / Redmi / POCO (xiaomi) - 补充 11 条
+! 在上游 HaGeZi's Xiaomi Tracker Blocker 基础上，补充其未收录的小爱同学、米家与 HyperOS 相关域名。
 !============================================================
 ! Xiaomi / Redmi / POCO / MIUI / HyperOS / 米家（Mijia）
 !
@@ -34,8 +34,8 @@
 ||core.api.mijia.tech^
 
 !============================================================
-! vivo / iQOO (vivo)
-! OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。
+! vivo / iQOO (vivo) - 补充 19 条
+! 上游 HaGeZi's Vivo Tracker Blocker 覆盖率有限，本目录规则基本为原创补充。
 !============================================================
 ! vivo / iQOO / OriginOS
 !
@@ -74,8 +74,8 @@
 /stsdk\.vivo\.com\.cn$/
 
 !============================================================
-! 通用 / 高通平台 (qualcomm)
-! 跨品牌通用的芯片平台与系统组件域名。
+! 通用 / 高通平台 (qualcomm) - 补充 1 条
+! 通用芯片平台域名，上游未单独收录。
 !============================================================
 ! 通用 / 高通（Qualcomm）及其他芯片平台
 !

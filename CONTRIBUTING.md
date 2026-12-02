@@ -1,16 +1,20 @@
 # 贡献指南
 
-感谢参与。本项目按品牌分目录维护规则，**一条规则只放在一个品牌目录里**。
+感谢参与。本项目是**上游规则的增量补充包**，最有价值的贡献是：
+
+> 「上游规则漏掉了这个域名，我补上了。」
 
 ## 我能贡献什么
 
 | 类型 | 去哪里改 |
 | --- | --- |
-| 某个品牌漏了广告域名 | `rules/<brand>/rules.txt` |
+| 上游漏掉的广告/统计域名 | `rules/<brand>/rules.txt` |
 | 某条规则造成了误伤 | 在该行上方加 `!` 注释掉，并说明原因 |
 | 新增一个品牌 | 复制 `templates/brand/` 到 `rules/<brand>/`，见下文 |
 | 补充品牌说明 | `rules/<brand>/README.md` |
-| 新增上游参考源 | `sources/upstream.json` |
+| 新增推荐上游 | `sources/upstream.json` |
+
+提交前请**先确认上游是否已收录**：若 HaGeZi 等上游已有该域名，本项目无需重复添加。
 
 ## 新增品牌
 
@@ -20,7 +24,12 @@
    cp -r templates/brand rules/<brand-id>
    ```
 
-2. 修改 `meta.json`：`id` 必须与目录名一致，`name`/`title`/`description` 必填，`order` 决定合集里的排列顺序（手机品牌建议 10、20、30…，通用类用 90）。
+2. 修改 `meta.json`：
+   - `id` 必须与目录名一致；
+   - `name` / `title` / `description` 必填；
+   - `basis` 说明与上游的关系（基于哪个上游、补充了什么）；
+   - `upstream` 填 `sources/upstream.json` 里的 `id` 列表；
+   - `order` 决定合集顺序（手机品牌 10、20、30…，通用类 90）。
 3. 在 `rules.txt` 里按分节追加规则。
 4. 补一个 `README.md`，写清屏蔽后会影响哪些功能。
 5. 运行 `python scripts/build.py`，确认 `dist/` 产物正确。
@@ -37,10 +46,17 @@
 ## 本地自检
 
 ```bash
-python scripts/build.py --check   # 结构校验 + 产物一致性
+python scripts/build.py --check   # 结构校验
+python scripts/build.py           # 重新生成 dist/
 ```
 
-提交前请确保该命令以 0 退出。若本地装有 [AGLint](https://github.com/AdguardTeam/AGLint)，也请一并跑通。
+提交前请确保第一条以 0 退出，且重新生成后 `dist/` 无残留改动。若本地装有 [AGLint](https://github.com/AdguardTeam/AGLint)，也请一并跑通。
+
+## 归属与许可证
+
+- 提交上游已收录的规则**不会被合入**（会建议改用上游）；
+- 你的贡献以 MIT 协议授权，与仓库一致；
+- 不要从其他 GPL 列表大量整段复制，避免许可证污染。
 
 ## 分支与提交
 
@@ -56,7 +72,3 @@ python scripts/build.py --check   # 结构校验 + 产物一致性
 - 使用 PR 模板，勾选自检项；
 - 涉及规则增删时，在描述里说明影响范围与可能的副作用；
 - CI 必须通过。
-
-## Issue
-
-提交 Issue 时请说明：品牌与机型、系统版本、域名、复现方式、期望行为。

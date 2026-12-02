@@ -1,33 +1,37 @@
 {
-  "comment": "上游规则源清单。用于对照与补充，不参与自动合并，避免版权与体积问题。",
+  "comment": "推荐叠加使用的上游规则源。本仓库只维护增量规则，不复制上游内容；用户同时订阅上游 + 本项目即可。",
   "sources": [
     {
-      "id": "awavenue-ads",
-      "name": "AWAvenue Ads Rule",
-      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
+      "id": "hagezi-xiaomi",
+      "name": "HaGeZi's Xiaomi Tracker Blocker",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt",
       "license": "GPL-3.0",
-      "targets": ["common"]
-    },
-    {
-      "id": "hagezi-normal",
-      "name": "HaGeZi's Normal Blocklist",
-      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
-      "license": "GPL-3.0",
-      "targets": ["common"]
+      "brands": ["xiaomi"],
+      "note": "小米机型必装，覆盖大部分 MIUI/HyperOS 统计域名"
     },
     {
       "id": "hagezi-vivo",
       "name": "HaGeZi's Vivo Tracker Blocker",
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt",
       "license": "GPL-3.0",
-      "targets": ["vivo"]
+      "brands": ["vivo"],
+      "note": "vivo 机型必装；但覆盖率有限，本仓库的 vivo 规则几乎全是补充"
     },
     {
-      "id": "hagezi-xiaomi",
-      "name": "HaGeZi's Xiaomi Tracker Blocker",
-      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt",
+      "id": "hagezi-normal",
+      "name": "HaGeZi's Normal Blocklist",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
       "license": "GPL-3.0",
-      "targets": ["xiaomi"]
+      "brands": ["*"],
+      "note": "通用广告与追踪，体积较大，按需启用"
+    },
+    {
+      "id": "awavenue-ads",
+      "name": "AWAvenue Ads Rule",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
+      "license": "GPL-3.0",
+      "brands": ["*"],
+      "note": "国内广告规则，与本项目互补"
     }
   ]
 }

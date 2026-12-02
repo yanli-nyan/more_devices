@@ -3,6 +3,8 @@
   "name": "BrandName",
   "title": "品牌显示名",
   "description": "一句话说明该品牌规则覆盖的范围。",
+  "basis": "说明本目录的规则基于哪个上游、补充了什么。",
+  "upstream": [],
   "order": 100,
   "os": [],
   "maintainers": [],

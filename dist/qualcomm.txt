@@ -1,6 +1,9 @@
-! Title: more_devices - 通用 / 高通平台
+! Title: more_devices - 通用 / 高通平台（上游补充包）
 ! Description: 跨品牌通用的芯片平台与系统组件域名。
 ! Homepage: https://github.com/yanli-nyan/more_devices
+! Basis: 通用芯片平台域名，上游未单独收录。
+! Recommended upstream: HaGeZi's Normal Blocklist
+!   https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt
 ! Expires: 1 day
 !
 ! 通用 / 高通（Qualcomm）及其他芯片平台

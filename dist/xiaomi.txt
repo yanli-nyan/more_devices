@@ -1,6 +1,9 @@
-! Title: more_devices - 小米 / Redmi / POCO
+! Title: more_devices - 小米 / Redmi / POCO（上游补充包）
 ! Description: MIUI、HyperOS、米家与小爱同学相关的统计、升级与广告域名。
 ! Homepage: https://github.com/yanli-nyan/more_devices
+! Basis: 在上游 HaGeZi's Xiaomi Tracker Blocker 基础上，补充其未收录的小爱同学、米家与 HyperOS 相关域名。
+! Recommended upstream: HaGeZi's Xiaomi Tracker Blocker
+!   https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt
 ! Expires: 1 day
 !
 ! Xiaomi / Redmi / POCO / MIUI / HyperOS / 米家（Mijia）

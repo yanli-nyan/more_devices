@@ -16,6 +16,8 @@ cp -r templates/brand rules/<brand-id>
 | `name` | 是 | 英文名，用于文件与标识 |
 | `title` | 是 | 合集中的显示标题 |
 | `description` | 是 | 一句话覆盖范围 |
+| `basis` | 是 | 与上游的关系：基于哪个上游、补充了什么 |
+| `upstream` | 否 | 推荐叠加的上游 id，引用 `sources/upstream.json` |
 | `order` | 否 | 合集排序，默认 100，通用类建议 90 |
 | `os` | 否 | 涉及的系统版本 |
 | `maintainers` | 是 | GitHub 用户名列表 |

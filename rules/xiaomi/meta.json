@@ -3,6 +3,10 @@
   "name": "Xiaomi",
   "title": "小米 / Redmi / POCO",
   "description": "MIUI、HyperOS、米家与小爱同学相关的统计、升级与广告域名。",
+  "basis": "在上游 HaGeZi's Xiaomi Tracker Blocker 基础上，补充其未收录的小爱同学、米家与 HyperOS 相关域名。",
+  "upstream": [
+    "hagezi-xiaomi"
+  ],
   "order": 10,
   "os": [
     "MIUI",

@@ -11,20 +11,33 @@ rules/
 
 ## 子目录结构
 
-每个品牌目录下按需放置：
-
 | 文件 | 必填 | 说明 |
 | --- | --- | --- |
 | `rules.txt` | 是 | AdGuard Home 规则（Adblock 语法） |
 | `meta.json` | 是 | 品牌元数据，构建脚本据此生成产物 |
-| `README.md` | 否 | 品牌专属说明、设备列表、已知坑 |
+| `README.md` | 是 | 品牌专属说明、副作用、维护者 |
+
+## meta.json 字段
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | 是 | 与目录名一致的小写英文标识 |
+| `name` | 是 | 英文名 |
+| `title` | 是 | 合集中的显示标题 |
+| `description` | 是 | 一句话覆盖范围 |
+| `basis` | 是 | 与上游的关系：基于哪个上游、补充了什么 |
+| `upstream` | 否 | 推荐叠加的上游 `id`，引用 `sources/upstream.json` |
+| `order` | 否 | 合集排序，默认 100，通用类建议 90 |
+| `os` | 否 | 涉及的系统版本 |
+| `maintainers` | 是 | GitHub 用户名列表 |
+| `tags` | 否 | 检索标签 |
 
 ## 新增品牌
 
 1. 复制 `templates/brand/` 到 `rules/<brand>/`；
-2. 修改 `meta.json` 中的 `name`、`title`、`description`、`maintainers`；
+2. 修改 `meta.json`（`id` 必须与目录名一致，`basis` 写清与上游关系）；
 3. 在 `rules.txt` 里按分节追加规则；
-4. 运行 `python scripts/build.py` 生成本地产物；
+4. 运行 `python scripts/build.py`；
 5. 运行 `python scripts/build.py --check` 自检。
 
 ## 规则写法
@@ -32,5 +45,4 @@ rules/
 - 一行一条，端锚定域名用 `||domain.com^`；
 - 需要正则时使用 `/regex/` 语法（如 `/stsdk\.vivo\.com\.cn$/`）；
 - 注释用 `!` 开头，分节标题建议 `! ---- 小节名 ----`；
-- 不要重复添加 `||` 与 `^` 之间的协议、路径或端口；
-- 提交前运行 AGLint 检查（见 `CONTRIBUTING.md`）。
+- **优先补上游没有的域名**，上游已收录的不要重复添加。

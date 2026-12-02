@@ -3,6 +3,10 @@
   "name": "vivo",
   "title": "vivo / iQOO",
   "description": "OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。",
+  "basis": "上游 HaGeZi's Vivo Tracker Blocker 覆盖率有限，本目录规则基本为原创补充。",
+  "upstream": [
+    "hagezi-vivo"
+  ],
   "order": 20,
   "os": [
     "OriginOS",

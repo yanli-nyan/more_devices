@@ -1,8 +1,50 @@
-# more_devices — 国产安卓设备去广告规则
+# more_devices — 国产安卓设备去广告规则补充包
 
-针对国产安卓设备（小米 / vivo 等）系统级广告与统计上报的 [AdGuard Home](https://adguard.com/zh_cn/adguard-home/overview.html) 规则集。
+针对国产安卓设备（小米 / vivo 等）的 [AdGuard Home](https://adguard.com/zh_cn/adguard-home/overview.html) 规则集。
 
-规则按品牌分目录维护，一条规则只属于一个品牌，方便定位、审视与提交。
+## 定位：上游的增量补充，不是替代
+
+开源社区已有 HaGeZi 等成熟的上游规则，本项目**不重复造轮子，也不复制上游内容**，只补充上游漏掉的域名：
+
+- 小米：上游 [HaGeZi's Xiaomi Tracker Blocker](https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt) 覆盖了大部分统计域名，本仓库补充小爱同学、米家、HyperOS 相关的 11 条；
+- vivo：上游 [HaGeZi's Vivo Tracker Blocker](https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt) 覆盖率有限，本仓库的 19 条几乎全是补充；
+- 通用：高通等芯片平台域名 1 条。
+
+实测对比（2025-12）：本仓库全部 31 条规则中，**仅 3 条已被上游收录，28 条为独有增量**。
+
+详细对照见 [dist/UPSTREAM.md](dist/UPSTREAM.md)。
+
+## 推荐用法：两层订阅
+
+```
+第一层  上游通用规则（覆盖面广）
+   ↓
+第二层  本仓库补充规则（补齐上游漏掉的）
+```
+
+在 AdGuard Home → 过滤器 → DNS 黑名单 中，**同时添加**上游和本项目的订阅地址即可，重复规则 AdGuard Home 会自动去重。
+
+### 第二层：本项目订阅地址
+
+| 用途 | 订阅地址 |
+| --- | --- |
+| 全部品牌合集（推荐） | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/rules.txt` |
+| 仅小米 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/xiaomi.txt` |
+| 仅 vivo | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/vivo.txt` |
+| 仅通用/平台 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/qualcomm.txt` |
+
+### 第一层：推荐上游
+
+按品牌选择，完整清单见 [sources/upstream.json](sources/upstream.json)：
+
+| 品牌 | 推荐上游 |
+| --- | --- |
+| 小米 | HaGeZi's Xiaomi Tracker Blocker |
+| vivo | HaGeZi's Vivo Tracker Blocker |
+| 通用 | HaGeZi's Normal Blocklist（体积较大，按需启用） |
+| 国内广告 | AWAvenue Ads Rule |
+
+> 上游多为 GPL-3.0。本项目**不复制其内容**，因此不受其许可证约束；订阅叠加使用不涉及代码分发。
 
 ## 目录结构
 
@@ -12,7 +54,7 @@ more_devices/
 │   ├── xiaomi/             小米 / Redmi / POCO（MIUI、HyperOS、米家）
 │   ├── vivo/               vivo / iQOO（OriginOS）
 │   └── qualcomm/           通用与芯片平台
-├── sources/                上游参考源清单（不参与构建，仅作对照）
+├── sources/upstream.json   推荐上游清单（构建只读取用于生成说明，不下载规则）
 ├── templates/brand/        新增品牌的模板
 ├── scripts/build.py        聚合与校验脚本
 ├── dist/                   构建产物（订阅地址用这里的文件）
@@ -21,21 +63,7 @@ more_devices/
 └── README.md
 ```
 
-每个品牌目录固定包含 `rules.txt`（规则）与 `meta.json`（元数据），可选 `README.md`（品牌说明）。
-详见 [rules/README.md](rules/README.md)。
-
-## 使用
-
-AdGuard Home → 过滤器 → DNS 黑名单 → 添加自定义列表，订阅下列任一地址：
-
-| 用途 | 订阅地址 |
-| --- | --- |
-| 全部品牌合集（推荐） | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/rules.txt` |
-| 仅小米 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/xiaomi.txt` |
-| 仅 vivo | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/vivo.txt` |
-| 仅通用/平台 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/qualcomm.txt` |
-
-> `dist/` 由 `scripts/build.py` 生成，**请勿直接修改**。改动请提交到 `rules/`。
+每个品牌目录固定包含 `rules.txt`（规则）、`meta.json`（元数据，含与上游的关系 `basis` / `upstream`）、`README.md`（品牌说明）。
 
 ## 本地构建
 
@@ -44,7 +72,7 @@ python scripts/build.py          # 生成 dist/
 python scripts/build.py --check  # 只校验，不改文件（CI 使用）
 ```
 
-无需第三方依赖，Python 3.8+ 即可。
+无需第三方依赖，Python 3.8+ 即可。构建过程不联网。
 
 ## 常见副作用
 
@@ -55,12 +83,12 @@ python scripts/build.py --check  # 只校验，不改文件（CI 使用）
 - `vcode-api.vivo.com.cn`：可能影响短信验证码登录；
 - `api.mijia.tech` / `core.api.mijia.tech`：米家 App 无法控制设备。
 
-各品牌的详细说明见对应目录下的 README。
+各品牌详细说明见对应目录下的 README。
 
 ## 贡献
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md)。新增品牌请复制 `templates/brand/`。
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。**最欢迎的贡献就是「上游漏了、你补上了」的域名。**
 
 ## 许可证
 
-待补充。
+本项目自有规则采用 MIT。上游规则版权归各自作者所有，本项目不做分发。
