@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 贡献指南
+    url: https://github.com/yanli-nyan/more_devices/blob/main/CONTRIBUTING.md
+    about: 提交规则、新增品牌前请先阅读

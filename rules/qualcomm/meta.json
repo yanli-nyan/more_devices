@@ -1,0 +1,14 @@
+{
+  "id": "qualcomm",
+  "name": "Qualcomm",
+  "title": "通用 / 高通平台",
+  "description": "跨品牌通用的芯片平台与系统组件域名。",
+  "order": 90,
+  "os": [],
+  "maintainers": [],
+  "tags": [
+    "android",
+    "qualcomm",
+    "platform"
+  ]
+}

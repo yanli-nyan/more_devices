@@ -1,0 +1,19 @@
+{
+  "id": "xiaomi",
+  "name": "Xiaomi",
+  "title": "小米 / Redmi / POCO",
+  "description": "MIUI、HyperOS、米家与小爱同学相关的统计、升级与广告域名。",
+  "order": 10,
+  "os": [
+    "MIUI",
+    "HyperOS"
+  ],
+  "maintainers": [],
+  "tags": [
+    "android",
+    "xiaomi",
+    "miui",
+    "hyperos",
+    "mijia"
+  ]
+}

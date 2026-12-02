@@ -1,0 +1,86 @@
+! Title: more_devices - 国产安卓设备去广告规则（合集）
+! Description: 按品牌分目录维护，由 scripts/build.py 自动聚合生成，请勿直接编辑。
+! Homepage: https://github.com/yanli-nyan/more_devices
+! Expires: 1 day
+!
+!============================================================
+! 小米 / Redmi / POCO (xiaomi)
+! MIUI、HyperOS、米家与小爱同学相关的统计、升级与广告域名。
+!============================================================
+! Xiaomi / Redmi / POCO / MIUI / HyperOS / 米家（Mijia）
+!
+! 维护者：@待补充
+! 最后更新：2025-12-02
+
+! ---- 系统统计与配置下发 ----
+||mcc.inf.miui.com^
+||grayconfig.xiaomixiaoai.com^
+
+! ---- 系统组件与解析 ----
+||qsb.browser.miui.com^
+||resolver.msg.xiaomi.net^
+||find.api.micloud.xiaomi.net^
+||hyperos.developer.xiaomi.com^
+
+! ---- 小爱同学 ----
+||tracker.xiaomixiaoai.com^
+||cn.app.chat.xiaomi.net^
+
+! ---- 天气 ----
+||weatherapi.market.xiaomi.com^
+
+! ---- 米家 / 智能家居 ----
+||api.mijia.tech^
+||core.api.mijia.tech^
+
+!============================================================
+! vivo / iQOO (vivo)
+! OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。
+!============================================================
+! vivo / iQOO / OriginOS
+!
+! 维护者：@待补充
+! 最后更新：2025-12-02
+
+! ---- 网络连通性与配置 ----
+||connectivitycheck.vivo.com.cn^
+||browserconf.vivo.com.cn^
+||browserplat.vivo.com.cn^
+||gray.vivo.com.cn^
+
+! ---- 系统升级与应用商店 ----
+||sysupgrade.vivo.com.cn^
+||upgrade-cfg.vivo.com.cn^
+||stappupgrade.vivo.com.cn^
+||appupgrade.vivo.com.cn^
+
+! ---- 账号与云服务 ----
+||vcode-api.vivo.com.cn^
+||vcode-od.vivo.com.cn^
+||cloudalbum-api.vivo.com.cn^
+||vcloud-api.vivo.com.cn^
+||usrsys.vivo.com.cn^
+
+! ---- 浏览器与内容分发 ----
+||p.vivo.com.cn^
+||mobile-nlp.vivo.com.cn^
+||jointoper.vivo.com.cn^
+
+! ---- 安全与在线游戏 ----
+||sentinelapi.vivo.com.cn^
+||st-onlinegame.vivo.com.cn^
+
+! ---- 第三方 SDK 域名（正则）----
+/stsdk\.vivo\.com\.cn$/
+
+!============================================================
+! 通用 / 高通平台 (qualcomm)
+! 跨品牌通用的芯片平台与系统组件域名。
+!============================================================
+! 通用 / 高通（Qualcomm）及其他芯片平台
+!
+! 维护者：@待补充
+! 最后更新：2025-12-02
+
+! ---- 高通 QCC 服务 ----
+||qcc.qualcomm.cn^

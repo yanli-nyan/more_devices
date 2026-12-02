@@ -1,0 +1,10 @@
+{
+  "id": "brand-id",
+  "name": "BrandName",
+  "title": "品牌显示名",
+  "description": "一句话说明该品牌规则覆盖的范围。",
+  "order": 100,
+  "os": [],
+  "maintainers": [],
+  "tags": []
+}

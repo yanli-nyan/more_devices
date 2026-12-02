@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: 校验并构建规则
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 结构与规则校验
+        run: python scripts/build.py --check --strict
+
+      - name: 生成产物
+        run: python scripts/build.py
+
+      - name: 检查 dist/ 是否与源文件同步
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo "::error::dist/ 与 rules/ 不同步，请本地运行 python scripts/build.py 后提交产物"
+            git --no-pager diff --stat dist
+            exit 1
+          fi
+          echo "dist/ 与源文件一致"

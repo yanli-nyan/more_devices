@@ -1,0 +1,33 @@
+{
+  "comment": "上游规则源清单。用于对照与补充，不参与自动合并，避免版权与体积问题。",
+  "sources": [
+    {
+      "id": "awavenue-ads",
+      "name": "AWAvenue Ads Rule",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
+      "license": "GPL-3.0",
+      "targets": ["common"]
+    },
+    {
+      "id": "hagezi-normal",
+      "name": "HaGeZi's Normal Blocklist",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
+      "license": "GPL-3.0",
+      "targets": ["common"]
+    },
+    {
+      "id": "hagezi-vivo",
+      "name": "HaGeZi's Vivo Tracker Blocker",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt",
+      "license": "GPL-3.0",
+      "targets": ["vivo"]
+    },
+    {
+      "id": "hagezi-xiaomi",
+      "name": "HaGeZi's Xiaomi Tracker Blocker",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt",
+      "license": "GPL-3.0",
+      "targets": ["xiaomi"]
+    }
+  ]
+}

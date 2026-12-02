@@ -1,0 +1,9 @@
+{
+  "comment": "新增品牌的步骤提示，构建脚本不会读取本文件。",
+  "steps": [
+    "复制 templates/brand/ 到 rules/<brand-id>/",
+    "修改 meta.json 的 id / name / title / description / maintainers",
+    "在 rules.txt 中按分节追加规则",
+    "运行 python scripts/build.py 生成 dist/ 产物"
+  ]
+}

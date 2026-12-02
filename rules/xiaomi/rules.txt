@@ -1,0 +1,26 @@
+!
+! Xiaomi / Redmi / POCO / MIUI / HyperOS / 米家（Mijia）
+!
+! 维护者：@待补充
+! 最后更新：2025-12-02
+
+! ---- 系统统计与配置下发 ----
+||mcc.inf.miui.com^
+||grayconfig.xiaomixiaoai.com^
+
+! ---- 系统组件与解析 ----
+||qsb.browser.miui.com^
+||resolver.msg.xiaomi.net^
+||find.api.micloud.xiaomi.net^
+||hyperos.developer.xiaomi.com^
+
+! ---- 小爱同学 ----
+||tracker.xiaomixiaoai.com^
+||cn.app.chat.xiaomi.net^
+
+! ---- 天气 ----
+||weatherapi.market.xiaomi.com^
+
+! ---- 米家 / 智能家居 ----
+||api.mijia.tech^
+||core.api.mijia.tech^

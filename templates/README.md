@@ -1,0 +1,22 @@
+# templates/
+
+新品牌模板。新增品牌时：
+
+```bash
+cp -r templates/brand rules/<brand-id>
+```
+
+然后修改 `meta.json`（`id` 必须与目录名一致）、`rules.txt`（追加规则）和 `README.md`（说明副作用）。
+
+字段说明：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | 是 | 与目录名一致的小写英文标识 |
+| `name` | 是 | 英文名，用于文件与标识 |
+| `title` | 是 | 合集中的显示标题 |
+| `description` | 是 | 一句话覆盖范围 |
+| `order` | 否 | 合集排序，默认 100，通用类建议 90 |
+| `os` | 否 | 涉及的系统版本 |
+| `maintainers` | 是 | GitHub 用户名列表 |
+| `tags` | 否 | 检索标签 |

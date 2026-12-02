@@ -1,0 +1,40 @@
+! Title: more_devices - vivo / iQOO
+! Description: OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。
+! Homepage: https://github.com/yanli-nyan/more_devices
+! Expires: 1 day
+!
+! vivo / iQOO / OriginOS
+!
+! 维护者：@待补充
+! 最后更新：2025-12-02
+
+! ---- 网络连通性与配置 ----
+||connectivitycheck.vivo.com.cn^
+||browserconf.vivo.com.cn^
+||browserplat.vivo.com.cn^
+||gray.vivo.com.cn^
+
+! ---- 系统升级与应用商店 ----
+||sysupgrade.vivo.com.cn^
+||upgrade-cfg.vivo.com.cn^
+||stappupgrade.vivo.com.cn^
+||appupgrade.vivo.com.cn^
+
+! ---- 账号与云服务 ----
+||vcode-api.vivo.com.cn^
+||vcode-od.vivo.com.cn^
+||cloudalbum-api.vivo.com.cn^
+||vcloud-api.vivo.com.cn^
+||usrsys.vivo.com.cn^
+
+! ---- 浏览器与内容分发 ----
+||p.vivo.com.cn^
+||mobile-nlp.vivo.com.cn^
+||jointoper.vivo.com.cn^
+
+! ---- 安全与在线游戏 ----
+||sentinelapi.vivo.com.cn^
+||st-onlinegame.vivo.com.cn^
+
+! ---- 第三方 SDK 域名（正则）----
+/stsdk\.vivo\.com\.cn$/

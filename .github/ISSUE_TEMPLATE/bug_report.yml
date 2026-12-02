@@ -1,0 +1,44 @@
+name: 规则问题反馈
+description: 报告漏拦截、误拦截或规则失效
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: brand
+    attributes:
+      label: 品牌
+      options:
+        - 小米 / Redmi / POCO
+        - vivo / iQOO
+        - 通用 / 高通
+        - 其他（请在下方补充）
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 机型与系统版本
+      placeholder: 例如：Redmi K70 / HyperOS 1.0.5
+    validations:
+      required: true
+  - type: textarea
+    id: domain
+    attributes:
+      label: 涉及的域名
+      description: 一条一行，或附上抓包 / 日志片段
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为与实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 订阅的规则地址、AdGuard Home 版本、相关截图等
+    validations:
+      required: false

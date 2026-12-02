@@ -1,0 +1,18 @@
+{
+  "id": "vivo",
+  "name": "vivo",
+  "title": "vivo / iQOO",
+  "description": "OriginOS 与 vivo 云服务、应用商店、浏览器的统计与升级域名。",
+  "order": 20,
+  "os": [
+    "OriginOS",
+    "Funtouch OS"
+  ],
+  "maintainers": [],
+  "tags": [
+    "android",
+    "vivo",
+    "iqoo",
+    "originos"
+  ]
+}

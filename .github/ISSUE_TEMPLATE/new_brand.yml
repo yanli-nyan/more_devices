@@ -1,0 +1,26 @@
+name: 新增品牌支持
+description: 提议新增一个设备品牌的规则目录
+title: "[Brand] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: brand
+    attributes:
+      label: 品牌名称
+      placeholder: 例如：OPPO / 一加
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 覆盖范围
+      description: 计划拦截哪些域名，是否有上游参考源
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: 可能的副作用
+      description: 哪些功能会受影响，如何规避误伤
+    validations:
+      required: false

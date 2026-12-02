@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 构建临时
+*.log
+
+# 本地工作区元数据（如需共享协作约定可移除本行）
+.dsh/
