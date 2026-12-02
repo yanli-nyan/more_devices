@@ -13,6 +13,6 @@
 - `sysupgrade.vivo.com.cn`、`upgrade-cfg.vivo.com.cn` 屏蔽后不再收到系统 OTA 推送；
 - `vcode-api` / `vcode-od` 影响短信验证码登录，如遇登录异常请临时放行。
 
-## 维护者
+## 反馈
 
-- 待补充
+发现问题请开 [Issue](https://github.com/yanli-nyan/more_devices/issues/new/choose)。

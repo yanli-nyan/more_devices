@@ -6,6 +6,6 @@
 
 这部分属于产业通用域名，HaGeZi Normal 等通用列表覆盖较散，故单独成目录汇总。
 
-## 维护者
+## 反馈
 
-- 待补充
+发现问题请开 [Issue](https://github.com/yanli-nyan/more_devices/issues/new/choose)。

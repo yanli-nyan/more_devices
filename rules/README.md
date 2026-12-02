@@ -15,7 +15,7 @@ rules/
 | --- | --- | --- |
 | `rules.txt` | 是 | AdGuard Home 规则（Adblock 语法） |
 | `meta.json` | 是 | 品牌元数据，构建脚本据此生成产物 |
-| `README.md` | 是 | 品牌专属说明、副作用、维护者 |
+| `README.md` | 是 | 品牌专属说明与副作用 |
 
 ## meta.json 字段
 
@@ -29,8 +29,8 @@ rules/
 | `upstream` | 否 | 推荐叠加的上游 `id`，引用 `sources/upstream.json` |
 | `order` | 否 | 合集排序，默认 100，通用类建议 90 |
 | `os` | 否 | 涉及的系统版本 |
-| `maintainers` | 是 | GitHub 用户名列表 |
 | `tags` | 否 | 检索标签 |
+| `maintainers` | 否 | GitHub 用户名列表，需要时再填 |
 
 ## 新增品牌
 

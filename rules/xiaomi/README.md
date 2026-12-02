@@ -13,6 +13,6 @@
 - `find.api.micloud.xiaomi.net` 影响「查找设备」功能；
 - `hyperos.developer.xiaomi.com` 仅影响开发者相关上报。
 
-## 维护者
+## 反馈
 
-- 待补充
+发现问题请开 [Issue](https://github.com/yanli-nyan/more_devices/issues/new/choose)。

@@ -89,8 +89,6 @@ def load_meta(brand_dir: Path, errors: list[str], notes: list[str],
             errors.append(
                 f"{brand_dir.name}/meta.json: upstream 引用了不存在的源 '{uid}'"
             )
-    if not meta.get("maintainers"):
-        notes.append(f"{brand_dir.name}/meta.json: maintainers 为空，建议补充维护者")
     if not meta.get("basis"):
         notes.append(f"{brand_dir.name}/meta.json: 缺少 basis，建议说明与上游的关系")
     return meta

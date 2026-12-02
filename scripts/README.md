@@ -18,6 +18,8 @@ python scripts/build.py --strict  # 有警告也失败（CI 使用）
 - `meta.json` 必须有 `id`/`name`/`title`，且 `id` 与目录名一致；
 - 注释必须用 `!`，不能用 `#`；
 - 重复规则会去重并给出警告；
-- `maintainers` 为空会给出警告。
+- `meta.json` 的 `upstream` 引用了 `sources/upstream.json` 中不存在的 id 会报错；
+- `sources/upstream.json` 的条目缺少 `license` 会报错；
+- 缺少 `basis` 会给出提示（建议说明与上游的关系）。
 
-> `--strict` 下警告即失败，所以新增品牌时请填写 `maintainers`，并在 `vivo/rules.txt` 的正则规则场景下确认警告是否符合预期。
+> `--strict` 下警告即失败，用于 CI。

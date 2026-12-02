@@ -1,7 +1,6 @@
 !
 ! Xiaomi / Redmi / POCO / MIUI / HyperOS / 米家（Mijia）
 !
-! 维护者：@待补充
 ! 最后更新：2025-12-02
 
 ! ---- 系统统计与配置下发 ----

@@ -20,5 +20,5 @@ cp -r templates/brand rules/<brand-id>
 | `upstream` | 否 | 推荐叠加的上游 id，引用 `sources/upstream.json` |
 | `order` | 否 | 合集排序，默认 100，通用类建议 90 |
 | `os` | 否 | 涉及的系统版本 |
-| `maintainers` | 是 | GitHub 用户名列表 |
 | `tags` | 否 | 检索标签 |
+| `maintainers` | 否 | GitHub 用户名列表，需要时再填 |
