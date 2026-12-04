@@ -1,7 +1,9 @@
 # 上游规则叠加说明
 
-本项目**只维护上游未收录的增量规则**，不复制上游内容。
-推荐做法：上游规则与本项目规则**同时订阅**，两者互补。
+各品牌目录分两种模式：
+
+- **增量补充**（xiaomi、vivo、qualcomm）：只收录上游漏掉的域名，需与上游**同时订阅**；
+- **整包收录**（oppo）：上游已经很完整，直接整包引用并标注出处，**无需**重复订阅上游。
 
 ## 小米 / Redmi / POCO（xiaomi）
 
@@ -22,6 +24,16 @@
 | HaGeZi's Vivo Tracker Blocker | https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt | GPL-3.0 |
 
 本仓库补充规则：**19 条**
+
+## OPPO / realme / 一加（oppo）
+
+整包收录上游 HaGeZi's OPPO & Realme Tracker Blocklist，非本项目自写规则。
+
+| 推荐上游 | 地址 | 许可证 |
+| --- | --- | --- |
+| HaGeZi's OPPO & Realme Tracker Blocklist | https://adguardteam.github.io/HostlistsRegistry/assets/filter_66.txt | GPL-3.0 |
+
+本目录为上游**整包收录**：535 条，无需重复订阅上游。
 
 ## 通用 / 高通平台（qualcomm）
 

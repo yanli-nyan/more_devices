@@ -6,7 +6,9 @@
       "name": "HaGeZi's Xiaomi Tracker Blocker",
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt",
       "license": "GPL-3.0",
-      "brands": ["xiaomi"],
+      "brands": [
+        "xiaomi"
+      ],
       "note": "小米机型必装，覆盖大部分 MIUI/HyperOS 统计域名"
     },
     {
@@ -14,7 +16,9 @@
       "name": "HaGeZi's Vivo Tracker Blocker",
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt",
       "license": "GPL-3.0",
-      "brands": ["vivo"],
+      "brands": [
+        "vivo"
+      ],
       "note": "vivo 机型必装；但覆盖率有限，本仓库的 vivo 规则几乎全是补充"
     },
     {
@@ -22,7 +26,9 @@
       "name": "HaGeZi's Normal Blocklist",
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_34.txt",
       "license": "GPL-3.0",
-      "brands": ["*"],
+      "brands": [
+        "*"
+      ],
       "note": "通用广告与追踪，体积较大，按需启用"
     },
     {
@@ -30,8 +36,21 @@
       "name": "AWAvenue Ads Rule",
       "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
       "license": "GPL-3.0",
-      "brands": ["*"],
+      "brands": [
+        "*"
+      ],
       "note": "国内广告规则，与本项目互补"
+    },
+    {
+      "id": "hagezi-oppo",
+      "name": "HaGeZi's OPPO & Realme Tracker Blocklist",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_66.txt",
+      "license": "GPL-3.0",
+      "brands": [
+        "oppo"
+      ],
+      "note": "已整包收录至 rules/oppo/，无需重复订阅",
+      "vendored": true
     }
   ]
 }

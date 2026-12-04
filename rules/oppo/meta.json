@@ -1,0 +1,25 @@
+{
+  "id": "oppo",
+  "name": "OPPO",
+  "title": "OPPO / realme / 一加",
+  "description": "ColorOS、HeyTap 云服务与 OPPO 系应用的广告统计域名。",
+  "basis": "整包收录上游 HaGeZi's OPPO & Realme Tracker Blocklist，非本项目自写规则。",
+  "upstream": [
+    "hagezi-oppo"
+  ],
+  "vendored": true,
+  "order": 30,
+  "os": [
+    "ColorOS",
+    "realme UI",
+    "OxygenOS"
+  ],
+  "tags": [
+    "android",
+    "oppo",
+    "realme",
+    "oneplus",
+    "coloros",
+    "heytap"
+  ]
+}

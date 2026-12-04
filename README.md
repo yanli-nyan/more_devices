@@ -6,11 +6,10 @@
 
 开源社区已有 HaGeZi 等成熟的上游规则，本项目**不重复造轮子，也不复制上游内容**，只补充上游漏掉的域名：
 
-- 小米：上游 [HaGeZi's Xiaomi Tracker Blocker](https://adguardteam.github.io/HostlistsRegistry/assets/filter_60.txt) 覆盖了大部分统计域名，本仓库补充小爱同学、米家、HyperOS 相关的 11 条；
-- vivo：上游 [HaGeZi's Vivo Tracker Blocker](https://adguardteam.github.io/HostlistsRegistry/assets/filter_65.txt) 覆盖率有限，本仓库的 19 条几乎全是补充；
-- 通用：高通等芯片平台域名 1 条。
+- **增量补充**（小米、vivo、通用）：上游漏掉的域名，本仓库补上——小米 11 条、vivo 19 条、通用 1 条；
+- **整包收录**（OPPO / realme / 一加）：上游已经很完整，本仓库直接整包引用并标注出处，共 535 条。
 
-实测对比（2025-12）：本仓库全部 31 条规则中，**仅 3 条已被上游收录，28 条为独有增量**。
+实测对比（2025-12）：增量部分的具体规则中，仅 3 条已被上游收录，其余为独有增量。
 
 详细对照见 [dist/UPSTREAM.md](dist/UPSTREAM.md)。
 
@@ -31,6 +30,7 @@
 | 全部品牌合集（推荐） | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/rules.txt` |
 | 仅小米 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/xiaomi.txt` |
 | 仅 vivo | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/vivo.txt` |
+| 仅 OPPO / realme / 一加 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/oppo.txt` |
 | 仅通用/平台 | `https://raw.githubusercontent.com/yanli-nyan/more_devices/main/dist/qualcomm.txt` |
 
 ### 第一层：推荐上游
@@ -41,6 +41,7 @@
 | --- | --- |
 | 小米 | HaGeZi's Xiaomi Tracker Blocker |
 | vivo | HaGeZi's Vivo Tracker Blocker |
+| OPPO / realme / 一加 | 无需订阅（本仓库已整包收录） |
 | 通用 | HaGeZi's Normal Blocklist（体积较大，按需启用） |
 | 国内广告 | AWAvenue Ads Rule |
 
@@ -53,6 +54,7 @@ more_devices/
 ├── rules/                  规则源文件（按品牌分目录，唯一需要编辑的地方）
 │   ├── xiaomi/             小米 / Redmi / POCO（MIUI、HyperOS、米家）
 │   ├── vivo/               vivo / iQOO（OriginOS）
+│   ├── oppo/               OPPO / realme / 一加（ColorOS、HeyTap）
 │   └── qualcomm/           通用与芯片平台
 ├── sources/upstream.json   推荐上游清单（构建只读取用于生成说明，不下载规则）
 ├── templates/brand/        新增品牌的模板
@@ -81,7 +83,8 @@ python scripts/build.py --check  # 只校验，不改文件（CI 使用）
 - `connectivitycheck.vivo.com.cn`：Wi-Fi 可能提示「无法访问互联网」；
 - `find.api.micloud.xiaomi.net`：影响「查找设备」；
 - `vcode-api.vivo.com.cn`：可能影响短信验证码登录；
-- `api.mijia.tech` / `core.api.mijia.tech`：米家 App 无法控制设备。
+- `api.mijia.tech` / `core.api.mijia.tech`：米家 App 无法控制设备；
+- `heytap` 系列（OPPO）：可能无法登录 OPPO 账号、云备份失败。
 
 各品牌详细说明见对应目录下的 README。
 
@@ -91,4 +94,7 @@ python scripts/build.py --check  # 只校验，不改文件（CI 使用）
 
 ## 许可证
 
-本项目自有规则采用 MIT。上游规则版权归各自作者所有，本项目不做分发。
+本项目的增量规则采用 MIT。
+
+`rules/oppo/` 整包收录自 HaGeZi's OPPO & Realme Tracker Blocklist（GPL-3.0），
+该部分内容的版权归 HaGeZi 所有，已在文件头标注出处，未作修改性再分发。
